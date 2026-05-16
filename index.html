@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff">
+    <title>My Catur - Multiplayer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script type="module" src="https://unpkg.com/chessboard-element?module"></script>
+</head>
+<body>
+
+    <header class="header">
+        <h1>My Catur</h1>
+    </header>
+
+    <main class="container">
+        <div id="lobby" class="card">
+            <h2>Mulai Bermain</h2>
+            <p>Buat ruang permainan baru atau bergabung menggunakan kode rahasia dari teman Anda.</p>
+            
+            <div class="action-group mt-4">
+                <button id="btnCreate" class="btn btn-primary">Buat Room Baru</button>
+            </div>
+
+            <div class="divider">
+                <span>ATAU</span>
+            </div>
+
+            <div class="action-group">
+                <input type="text" id="roomCodeInput" placeholder="KODE ROOM" maxlength="5">
+                <button id="btnJoin" class="btn btn-secondary">Gabung Room</button>
+            </div>
+        </div>
+
+        <div id="gameArea" class="hidden">
+            <div class="game-info card">
+                <div class="info-row">
+                    <span class="label">Kode Room</span>
+                    <strong id="roomCodeDisplay" class="highlight">-</strong>
+                </div>
+                <div class="info-row text-right">
+                    <span class="label">Status</span>
+                    <span id="statusText">Menunggu lawan...</span>
+                </div>
+            </div>
+
+            <div class="board-wrapper">
+                <div id="capturedTop" class="captured-pieces"></div>
+                <div class="board-container">
+                    <chess-board id="board" draggable-pieces></chess-board>
+                </div>
+                <div id="capturedBottom" class="captured-pieces"></div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

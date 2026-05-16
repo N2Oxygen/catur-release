@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": "false",
+    ".write": "false",
+    "rooms": {
+      "$roomId": {
+        ".read": "true",
+        ".write": "true",
+        ".validate": "newData.hasChildren(['fen'])",
+        "fen": {
+          ".validate": "newData.isString() && newData.val().length < 100"
+        },
+        "player1": {
+          ".validate": "newData.isString() && newData.val().length < 20"
+        },
+        "player2": {
+          ".validate": "newData.isString() && newData.val().length < 20"
+        },
+        "turn": {
+          ".validate": "newData.val() === 'w' || newData.val() === 'b'"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}
